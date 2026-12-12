@@ -1,9 +1,8 @@
 ---
-title: Minha ideal
+title: Minha ideal.
 date: 2026-12-04
 tags:
-  - amor
-  - mulher
+  - '2026'
 rascunho: false
 ---
 
