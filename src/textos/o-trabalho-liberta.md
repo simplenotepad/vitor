@@ -1,9 +1,8 @@
 ---
-title: O trabalho liberta
+title: O trabalho liberta.
 date: 2026-12-05
 tags:
-  - igreja
-  - religião
+  - '2026'
 rascunho: false
 ---
 
