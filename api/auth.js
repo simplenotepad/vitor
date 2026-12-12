@@ -3,7 +3,7 @@
 import { randomBytes } from "node:crypto";
 
 export default function handler(req, res) {
-  const clientId = process.env.GITHUB_CLIENT_ID;
+  const clientId = (process.env.GITHUB_CLIENT_ID || "").trim();
   if (!clientId) {
     res.status(500).send("Falta configurar GITHUB_CLIENT_ID na Vercel.");
     return;

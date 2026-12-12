@@ -16,8 +16,8 @@ export default async function handler(req, res) {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
-          client_id: process.env.GITHUB_CLIENT_ID,
-          client_secret: process.env.GITHUB_CLIENT_SECRET,
+          client_id: (process.env.GITHUB_CLIENT_ID || "").trim(),
+          client_secret: (process.env.GITHUB_CLIENT_SECRET || "").trim(),
           code,
           redirect_uri: `${origem}/api/callback`,
         }),
