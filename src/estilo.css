@@ -19,7 +19,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .pagina { box-sizing: content-box; max-width: 680px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-direction: column; }
 
 /* Cabeçalho */
-.topo { padding-bottom: 32px; border-bottom: 1px solid var(--tinta); }
+.topo { padding-bottom: 32px; background: linear-gradient(var(--sangue), var(--sangue)) no-repeat left bottom / 40px 2px; }
 .topo .nome { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
 .topo .nome a { color: inherit; }
 .topo .nome a:hover { color: inherit; text-decoration: none; }
@@ -57,7 +57,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .paginacao [aria-current="page"] { color: var(--sangue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Categorias no rodapé */
-.categorias { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--tinta); display: flex; flex-direction: column; gap: 12px; }
+.categorias { margin-top: 64px; padding-top: 28px; background: linear-gradient(var(--sangue), var(--sangue)) no-repeat left top / 40px 2px; display: flex; flex-direction: column; gap: 12px; }
 .categorias .rotulo { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cinza); }
 .categorias .lista { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-left: -12px; font-size: 14px; }
 .categorias .lista a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; background: transparent; color: var(--sangue); }
