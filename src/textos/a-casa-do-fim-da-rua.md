@@ -1,9 +1,9 @@
 ---
-title: O trabalho liberta.
+title: O trabalho liberta
 date: 2026-12-05
 tags:
-  - contos
-  - memória
+  - igreja
+  - religiao
 rascunho: false
 ---
 
