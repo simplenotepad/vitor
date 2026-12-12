@@ -32,8 +32,6 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .texto { display: flex; flex-direction: column; gap: 20px; padding: 56px 0; border-bottom: 1px solid var(--linha); }
 .texto .data { margin: 0; font-size: 13px; color: var(--cinza); }
 .texto h1, .texto h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; font-style: italic; font-family: var(--texto); }
-.texto h2 a, .texto h1 a { color: inherit; }
-.texto h2 a:hover { color: var(--sangue); }
 
 .corpo { font-size: 21px; line-height: 1.4; color: #000000; text-align: justify; hyphens: manual; font-family: var(--texto); overflow-wrap: break-word; }
 .corpo > :first-child { margin-top: 0; }
@@ -75,3 +73,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
   .categorias .lista { margin-left: -8px; }
   .categorias .lista a { padding: 0 8px; }
 }
+
+/* Aviso de direitos */
+.direitos { margin-top: 40px; }
+.direitos p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--cinza); }

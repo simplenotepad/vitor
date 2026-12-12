@@ -78,6 +78,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addGlobalData("porPagina", POR_PAGINA);
+  eleventyConfig.addGlobalData("ano", new Date().getFullYear());
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },

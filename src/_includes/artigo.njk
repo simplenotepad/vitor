@@ -1,7 +1,7 @@
 {% macro artigo(post, titulo="h2") %}
       <article class="texto">
         <p class="data"><time datetime="{{ post.date | dataISO }}">{{ post.date | dataCurta }}</time></p>
-        {% if titulo == "h1" %}<h1>{{ post.data.title }}</h1>{% else %}<h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>{% endif %}
+        {% if titulo == "h1" %}<h1>{{ post.data.title }}</h1>{% else %}<h2>{{ post.data.title }}</h2>{% endif %}
         <div class="corpo">
 {{ post.content | safe }}
         </div>
