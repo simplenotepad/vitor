@@ -25,8 +25,8 @@
 {{ content | safe }}
 {% include "categorias.njk" %}
   <form class="busca" action="/busca/" method="get" role="search">
-    <label for="campo-busca" class="rotulo">Buscar</label>
-    <input id="campo-busca" type="search" name="q" placeholder="uma palavra ou frase" autocomplete="off" value="">
+    <label for="campo-busca" class="so-leitor">Buscar nos textos</label>
+    <input id="campo-busca" type="search" name="q" placeholder="Buscar" autocomplete="off" value="">
   </form>
   <footer class="direitos">
     <p>© {{ ano }} {{ site.autor or site.nome }}. Todos os direitos reservados.<br>Proibida a reprodução, total ou parcial, sem autorização do autor.</p>
