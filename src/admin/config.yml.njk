@@ -33,8 +33,9 @@ collections:
     identifier_field: title
     summary: "{{ '{{title}} — {{date}}' }}"
     sortable_fields: [date, title]
+    preview_path: "/textos/{{ '{{slug}}' }}/"
     fields:
-      - { name: title, label: Título, widget: string }
+      - { name: title, label: Título, widget: string, hint: "O endereço do texto é criado a partir do título na primeira vez que ele é salvo e não muda depois." }
       - { name: date, label: Data, widget: datetime, time_format: false, format: "YYYY-MM-DD", default: "{{ '{{now}}' }}" }
       - name: tags
         label: Tags
@@ -55,6 +56,7 @@ collections:
           - { name: nome, label: "Nome no topo do site", widget: string }
           - { name: autor, label: "Nome do autor (aviso de direitos no rodapé)", widget: string }
           - { name: descricao, label: "Descrição (para buscadores e redes sociais)", widget: string }
+          - { name: googleVerificacao, label: "Código de verificação do Google Search Console (opcional)", widget: string, required: false, hint: "Cole só o código do content=\"...\" da meta tag que o Google fornecer." }
           - { name: idioma, label: Idioma, widget: hidden }
           - { name: repositorio, label: Repositório, widget: hidden }
           - { name: branch, label: Branch, widget: hidden }

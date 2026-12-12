@@ -8,7 +8,11 @@
 <meta property="og:title" content="{{ tituloDaPagina or site.nome }}">
 <meta property="og:description" content="{{ descricaoDaPagina or site.descricao }}">
 <meta property="og:type" content="{% if tipo == 'texto' %}article{% else %}website{% endif %}">
-<meta name="author" content="{{ site.autor or site.nome }}">
+{% if env.url %}<link rel="canonical" href="{{ env.url }}{{ page.url }}">
+<meta property="og:url" content="{{ env.url }}{{ page.url }}">
+{% endif %}{% if semIndice %}<meta name="robots" content="noindex">
+{% endif %}{% if site.googleVerificacao %}<meta name="google-site-verification" content="{{ site.googleVerificacao }}">
+{% endif %}<meta name="author" content="{{ site.autor or site.nome }}">
 <meta name="theme-color" content="#8A0303">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238A0303'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/estilo.css">
@@ -17,6 +21,10 @@
 <main class="pagina">
   <header class="topo">
     <p class="nome"><a href="/">{{ site.nome }}</a></p>
+    <form class="busca" action="/busca/" method="get" role="search">
+      <label for="campo-busca" class="so-leitor">Buscar nos textos</label>
+      <input id="campo-busca" type="search" name="q" placeholder="buscar" autocomplete="off" value="">
+    </form>
   </header>
 {{ content | safe }}
 {% include "categorias.njk" %}

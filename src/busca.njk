@@ -1,0 +1,40 @@
+---
+layout: base.njk
+permalink: /busca/
+eleventyExcludeFromCollections: true
+semIndice: true
+tituloDaPagina: Busca
+---
+    <p class="filtro" id="resumo-busca" aria-live="polite"><span>Digite uma palavra no campo de busca.</span></p>
+    <div id="resultados"></div>
+    <noscript><p class="vazio">A busca precisa de JavaScript ativado no navegador.</p></noscript>
+
+<script type="module">
+  const termo = (new URLSearchParams(location.search).get("q") || "").trim();
+  const campo = document.getElementById("campo-busca");
+  const resumo = document.getElementById("resumo-busca");
+  const lista = document.getElementById("resultados");
+  const escapar = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  campo.value = termo;
+  if (!termo) campo.focus();
+
+  if (termo) {
+    resumo.innerHTML = "<span>Buscando…</span>";
+    try {
+      const pagefind = await import("/pagefind/pagefind.js");
+      await pagefind.options({ excerptLength: 40 });
+      const busca = await pagefind.search(termo);
+      const dados = await Promise.all(busca.results.slice(0, 30).map((r) => r.data()));
+      const n = dados.length;
+      resumo.innerHTML = `<span>${n === 0 ? "Nenhum resultado" : n === 1 ? "1 resultado" : n + " resultados"} para “${escapar(termo)}”</span> <a href="/">ver todos</a>`;
+      lista.innerHTML = dados.map((d) => `
+      <article class="texto resultado">
+        ${d.meta.data ? `<p class="data">${escapar(d.meta.data)}</p>` : ""}
+        <h2><a href="${escapar(d.url)}">${escapar(d.meta.title || "")}</a></h2>
+        <p class="trecho">${d.excerpt}</p>
+      </article>`).join("");
+    } catch (e) {
+      resumo.innerHTML = "<span>A busca não está disponível agora.</span>";
+    }
+  }
+</script>

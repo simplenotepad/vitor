@@ -1,0 +1,9 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Disallow: /admin/
+{% if env.url %}
+Sitemap: {{ env.url }}/sitemap.xml
+{% endif %}

@@ -31,7 +31,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 /* Textos */
 .texto { display: flex; flex-direction: column; gap: 20px; padding: 56px 0; border-bottom: 1px solid var(--linha); }
 .texto .data { margin: 0; font-size: 13px; color: var(--cinza); }
-.texto h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; font-style: italic; font-family: var(--texto); }
+.texto h1, .texto h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; font-style: italic; font-family: var(--texto); }
 
 .corpo { font-size: 21px; line-height: 1.4; color: #000000; text-align: justify; hyphens: manual; font-family: var(--texto); overflow-wrap: break-word; }
 .corpo > :first-child { margin-top: 0; }
@@ -77,3 +77,22 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 /* Aviso de direitos */
 .direitos { margin-top: 40px; }
 .direitos p { margin: 0; font-size: 12px; line-height: 1.6; color: var(--cinza); }
+
+/* Títulos com link: só sublinham ao passar o mouse */
+.texto h2 a { color: inherit; }
+.texto h2 a:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* Campo de busca no topo */
+.topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 24px; }
+.busca input { width: 180px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; background: transparent; font: 14px var(--interface); color: var(--tinta); outline: none; -webkit-appearance: none; appearance: none; }
+.busca input::placeholder { color: var(--cinza); }
+.busca input:focus { border-bottom-color: var(--sangue); }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Resultados da busca */
+.resultado .trecho { margin: 0; font: 19px/1.4 var(--texto); color: var(--cinza); }
+.resultado mark { background: #F6ECEC; color: var(--tinta); }
+
+@media (max-width: 520px) {
+  .busca, .busca input { width: 100%; }
+}

@@ -1,13 +1,13 @@
-{% macro artigo(post) %}
+{% macro artigo(post, paginaPropria=false) %}
       <article class="texto">
-        <p class="data"><time datetime="{{ post.date | dataISO }}">{{ post.date | dataCurta }}</time></p>
-        <h2>{{ post.data.title }}</h2>
-        <div class="corpo">
+        <p class="data"><time datetime="{{ post.date | dataISO }}"{% if paginaPropria %} data-pagefind-meta="data"{% endif %}>{{ post.date | dataCurta }}</time></p>
+        {% if paginaPropria %}<h1 data-pagefind-meta="title">{{ post.data.title }}</h1>{% else %}<h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>{% endif %}
+        <div class="corpo"{% if paginaPropria %} data-pagefind-body{% endif %}>
 {{ post.content | safe }}
         </div>
         {% set tagsDoTexto = post.data.tags | tagsDoTexto %}
         {% if tagsDoTexto.length %}
-        <div class="tags">
+        <div class="tags" data-pagefind-ignore>
           {% for t in tagsDoTexto %}<a href="/tag/{{ t | slugify }}/">#{{ t }}</a>{% endfor %}
         </div>
         {% endif %}

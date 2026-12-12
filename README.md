@@ -4,6 +4,9 @@ Site estático feito com [Eleventy](https://www.11ty.dev/), com painel de ediç�
 
 - **Home:** textos completos, do mais recente para o mais antigo, 5 por página (`/`, `/pagina/2/`, …).
 - **Tags:** cada uma tem sua página, como `/tag/contos/`, também paginada. A lista fica no rodapé, em "Categorias".
+- **Cada texto** tem uma página permanente, como `/textos/minha-ideal/`. O endereço vem do título no momento em que o texto é criado e não muda depois, mesmo que o título mude.
+- **Busca:** campo no topo; os resultados ficam em `/busca/`.
+- **Buscadores:** `sitemap.xml` e `robots.txt` são gerados automaticamente.
 - **Painel:** `/admin`
 
 ## Como publicar (dia a dia)
@@ -43,6 +46,20 @@ Pronto: `/admin` já funciona.
 
 Se o repositório for de outra conta ou tiver outro nome, ajuste `repositorio` em `src/_data/site.json`. Na Vercel isso já é detectado sozinho.
 
+### 3. Google Search Console (para aparecer no Google)
+
+1. Abra [search.google.com/search-console](https://search.google.com/search-console) e clique em **Adicionar propriedade**.
+2. Escolha **Prefixo do URL** e digite o endereço completo do site (ex.: `https://vitor-escritos.vercel.app`).
+3. Em **Outros métodos de verificação**, escolha **Tag HTML**. O Google mostra algo como
+   `<meta name="google-site-verification" content="AbC123..." />`. Copie **só o código** de dentro do `content="..."`.
+4. No painel do site (`/admin`), vá em **Configurações → Dados do site**, cole o código em
+   **Código de verificação do Google Search Console** e clique em **Save**.
+5. Espere 1 minuto (o site atualiza) e clique em **Verificar** no Search Console.
+6. No menu do Search Console, vá em **Sitemaps**, digite `sitemap.xml` e clique em **Enviar**.
+
+O Google costuma levar de alguns dias a algumas semanas para começar a mostrar o site nos resultados.
+Se trocar de domínio, crie uma nova propriedade com o novo endereço e repita esses passos.
+
 ### Domínio próprio (opcional, depois)
 
 1. Na Vercel, vá em **Settings → Domains** e adicione o domínio.
@@ -58,6 +75,9 @@ src/_includes/     layout e partes da página
 src/estilo.css     visual (cores, fontes, espaçamentos)
 src/admin/         painel (Sveltia CMS) e sua configuração
 api/               login do painel com o GitHub (funções da Vercel)
+src/busca.njk      página de resultados da busca (índice gerado pelo Pagefind no build)
+src/sitemap.njk    sitemap.xml para buscadores
+src/robots.njk     robots.txt
 ```
 
 ## Rodar no computador (opcional)
