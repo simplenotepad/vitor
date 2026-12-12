@@ -3,7 +3,6 @@ title: Minha futura religião.
 date: 2026-12-05
 tags:
   - '2026'
-  - religião
 rascunho: false
 ---
 
