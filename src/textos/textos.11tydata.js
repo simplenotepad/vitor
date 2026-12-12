@@ -1,4 +1,4 @@
+// Os textos aparecem só na home e nas páginas de tag: nenhum ganha página própria.
 export default {
-  layout: "texto.njk",
-  permalink: (data) => (data.rascunho ? false : `/textos/${data.page.fileSlug}/`),
+  permalink: false,
 };

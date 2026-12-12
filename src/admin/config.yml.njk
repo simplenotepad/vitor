@@ -33,7 +33,6 @@ collections:
     identifier_field: title
     summary: "{{ '{{title}} — {{date}}' }}"
     sortable_fields: [date, title]
-    preview_path: "/textos/{{ '{{slug}}' }}/"
     fields:
       - { name: title, label: Título, widget: string }
       - { name: date, label: Data, widget: datetime, time_format: false, format: "YYYY-MM-DD", default: "{{ '{{now}}' }}" }

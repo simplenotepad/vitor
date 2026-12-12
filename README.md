@@ -4,7 +4,6 @@ Site estático feito com [Eleventy](https://www.11ty.dev/), com painel de ediç�
 
 - **Home:** textos completos, do mais recente para o mais antigo, 5 por página (`/`, `/pagina/2/`, …).
 - **Tags:** cada uma tem sua página, como `/tag/contos/`, também paginada. A lista fica no rodapé, em "Categorias".
-- **Cada texto** também tem um endereço próprio, como `/textos/o-relojoeiro/`, para compartilhar.
 - **Painel:** `/admin`
 
 ## Como publicar (dia a dia)
@@ -53,7 +52,7 @@ Se o repositório for de outra conta ou tiver outro nome, ajuste `repositorio` e
 ## Estrutura
 
 ```
-src/textos/        os textos (um arquivo .md cada)
+src/textos/        os textos (um arquivo .md cada; o nome do arquivo não aparece no site)
 src/_data/site.json  nome e descrição do site
 src/_includes/     layout e partes da página
 src/estilo.css     visual (cores, fontes, espaçamentos)

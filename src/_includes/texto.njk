@@ -1,6 +1,0 @@
----
-layout: base.njk
-tipo: texto
----
-{% from "artigo.njk" import artigo %}
-{{ artigo({ date: page.date, url: page.url, content: content, data: { title: title, tags: tags } }, "h1") }}
