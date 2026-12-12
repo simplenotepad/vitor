@@ -1,7 +1,8 @@
 ---
-title: A cegueira da culpa sexual
+title: A cegueira da culpa sexual.
 date: 2026-12-03
 tags:
+  - '2026'
   - sexo
   - psicologia
 rascunho: false
