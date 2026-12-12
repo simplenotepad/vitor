@@ -1,0 +1,19 @@
+---
+layout: base.njk
+paginaInicial: true
+pagination:
+  data: collections.textos
+  size: 5
+  alias: textos
+permalink: "{% if pagination.pageNumber == 0 %}/{% else %}/pagina/{{ pagination.pageNumber + 1 }}/{% endif %}"
+eleventyComputed:
+  tituloDaPagina: "{% if pagination.pageNumber > 0 %}Página {{ pagination.pageNumber + 1 }}{% endif %}"
+---
+{% from "artigo.njk" import artigo %}
+{% for post in textos %}
+{{ artigo(post) }}
+{% else %}
+  <p class="vazio">Nenhum texto publicado ainda.</p>
+{% endfor %}
+{% set atual = pagination.pageNumber + 1 %}{% set total = pagination.pages.length %}{% set base = "/" %}{% set prefixo = "pagina/" %}
+{% include "paginacao.njk" %}

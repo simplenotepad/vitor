@@ -1,0 +1,77 @@
+/* Cores e fontes do design original */
+:root {
+  --tinta: #16171A;
+  --cinza: #5A5C66;
+  --linha: #E3E4E8;
+  --borda: #C9CBD3;
+  --sangue: #8A0303;
+  --sangue-escuro: #5C0000;
+  --interface: Helvetica, Arial, sans-serif;
+  --texto: "Times New Roman", Times, serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #FFFFFF; color: var(--tinta); font-family: var(--interface); }
+a { color: var(--sangue); text-decoration: none; }
+a:hover { color: var(--sangue-escuro); text-decoration: underline; }
+
+.pagina { box-sizing: content-box; max-width: 680px; margin: 0 auto; padding: 56px 32px 96px; display: flex; flex-direction: column; }
+
+/* Cabeçalho */
+.topo { padding-bottom: 32px; border-bottom: 1px solid var(--tinta); }
+.topo .nome { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.topo .nome a { color: inherit; }
+.topo .nome a:hover { color: inherit; text-decoration: none; }
+
+/* Resumo do filtro (páginas de tag) */
+.filtro { margin: 0; padding: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--cinza); }
+.filtro a { text-decoration: underline; }
+
+/* Textos */
+.texto { display: flex; flex-direction: column; gap: 20px; padding: 56px 0; border-bottom: 1px solid var(--linha); }
+.texto .data { margin: 0; font-size: 13px; color: var(--cinza); }
+.texto h1, .texto h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; font-style: italic; font-family: var(--texto); }
+.texto h2 a, .texto h1 a { color: inherit; }
+.texto h2 a:hover { color: var(--sangue); }
+
+.corpo { font-size: 21px; line-height: 1.7; color: var(--cinza); font-family: var(--texto); overflow-wrap: break-word; }
+.corpo > :first-child { margin-top: 0; }
+.corpo > :last-child { margin-bottom: 0; }
+.corpo p, .corpo ul, .corpo ol, .corpo blockquote, .corpo pre { margin: 0 0 1em; }
+.corpo h2, .corpo h3, .corpo h4 { font-family: var(--texto); font-style: normal; font-weight: 700; color: var(--tinta); line-height: 1.3; margin: 1.4em 0 0.6em; }
+.corpo h2 { font-size: 24px; }
+.corpo h3, .corpo h4 { font-size: 21px; }
+.corpo blockquote { padding-left: 20px; border-left: 2px solid var(--sangue); font-style: italic; }
+.corpo hr { border: 0; text-align: center; margin: 1.5em 0; }
+.corpo hr::after { content: "* * *"; color: var(--cinza); letter-spacing: 0.3em; }
+.corpo img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.corpo a { text-decoration: underline; text-underline-offset: 3px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 13px; }
+.tags a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 10px; border: 1px solid var(--borda); border-radius: 999px; background: #FFFFFF; color: var(--sangue); }
+.tags a:hover { text-decoration: none; border-color: var(--sangue); }
+
+/* Paginação: só números */
+.paginacao { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; padding: 24px 0 0; font-size: 13px; }
+.paginacao a, .paginacao span { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; padding: 0; color: var(--cinza); }
+.paginacao a:hover { color: var(--sangue); text-decoration: none; }
+.paginacao [aria-current="page"] { color: var(--sangue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Categorias no rodapé */
+.categorias { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--tinta); display: flex; flex-direction: column; gap: 12px; }
+.categorias .rotulo { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cinza); }
+.categorias .lista { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-left: -12px; font-size: 14px; }
+.categorias .lista a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; background: transparent; color: var(--sangue); }
+.categorias .lista a:hover { text-decoration: none; background: #F6ECEC; }
+.categorias .lista a[aria-current] { background: var(--sangue); color: #FFFFFF; }
+
+.vazio { padding: 56px 0; font-family: var(--texto); font-size: 21px; color: var(--cinza); margin: 0; }
+
+@media (max-width: 520px) {
+  .pagina { padding: 40px 20px 72px; }
+  .texto { padding: 44px 0; }
+  .corpo { font-size: 19px; }
+  .categorias .lista { margin-left: -8px; }
+  .categorias .lista a { padding: 0 8px; }
+}

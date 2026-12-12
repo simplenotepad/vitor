@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="{{ site.idioma }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if tituloDaPagina %}{{ tituloDaPagina }} — {% endif %}{{ site.nome }}</title>
+<meta name="description" content="{{ descricaoDaPagina or site.descricao }}">
+<meta property="og:title" content="{{ tituloDaPagina or site.nome }}">
+<meta property="og:description" content="{{ descricaoDaPagina or site.descricao }}">
+<meta property="og:type" content="{% if tipo == 'texto' %}article{% else %}website{% endif %}">
+<meta name="theme-color" content="#8A0303">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%238A0303'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<main class="pagina">
+  <header class="topo">
+    <p class="nome"><a href="/">{{ site.nome }}</a></p>
+  </header>
+{{ content | safe }}
+{% include "categorias.njk" %}
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: collections.paginasDeTags
+  size: 1
+  alias: pg
+permalink: "{{ pg.base }}{% if pg.numero > 1 %}{{ pg.numero }}/{% endif %}"
+eleventyComputed:
+  tagAtual: "{{ pg.nome }}"
+  tituloDaPagina: "#{{ pg.nome }}{% if pg.numero > 1 %} — página {{ pg.numero }}{% endif %}"
+  descricaoDaPagina: "Textos com a tag #{{ pg.nome }}."
+---
+{% from "artigo.njk" import artigo %}
+    <p class="filtro">
+      <span>{{ pg.totalTextos }} {{ "texto" if pg.totalTextos == 1 else "textos" }} com #{{ pg.nome }}</span>
+      <a href="/">ver todos</a>
+    </p>
+{% for post in pg.itens %}
+{{ artigo(post) }}
+{% endfor %}
+{% set atual = pg.numero %}{% set total = pg.totalPaginas %}{% set base = pg.base %}{% set prefixo = "" %}
+{% include "paginacao.njk" %}

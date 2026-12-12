@@ -1,0 +1,60 @@
+---
+permalink: /admin/config.yml
+eleventyExcludeFromCollections: true
+---
+# Configuração do painel (Sveltia CMS).
+# O endereço do site e o repositório são preenchidos automaticamente pela Vercel no build.
+backend:
+  name: github
+  repo: {{ env.repositorio or site.repositorio }}
+  branch: {{ site.branch }}
+  base_url: https://{{ env.dominio or "localhost:8080" }}
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Novo texto: {{ '{{slug}}' }}"
+    update: "Edita texto: {{ '{{slug}}' }}"
+    delete: "Apaga texto: {{ '{{slug}}' }}"
+    uploadMedia: "Envia imagem: {{ '{{path}}' }}"
+    deleteMedia: "Apaga imagem: {{ '{{path}}' }}"
+
+site_url: https://{{ env.dominio or "localhost:8080" }}
+media_folder: src/imagens
+public_folder: /imagens
+
+collections:
+  - name: textos
+    label: Textos
+    label_singular: Texto
+    folder: src/textos
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{ '{{slug}}' }}"
+    identifier_field: title
+    summary: "{{ '{{title}} — {{date}}' }}"
+    sortable_fields: [date, title]
+    preview_path: "/textos/{{ '{{slug}}' }}/"
+    fields:
+      - { name: title, label: Título, widget: string }
+      - { name: date, label: Data, widget: datetime, time_format: false, format: "YYYY-MM-DD", default: "{{ '{{now}}' }}" }
+      - name: tags
+        label: Tags
+        widget: list
+        hint: "Separe por vírgula. Ex.: contos, memória"
+        required: false
+        default: []
+      - { name: rascunho, label: "Rascunho (não aparece no site)", widget: boolean, default: false, required: false }
+      - { name: body, label: Texto, widget: markdown }
+
+  - name: configuracoes
+    label: Configurações
+    files:
+      - name: site
+        label: Dados do site
+        file: src/_data/site.json
+        fields:
+          - { name: nome, label: "Nome no topo do site", widget: string }
+          - { name: descricao, label: "Descrição (para buscadores e redes sociais)", widget: string }
+          - { name: idioma, label: Idioma, widget: hidden }
+          - { name: repositorio, label: Repositório, widget: hidden }
+          - { name: branch, label: Branch, widget: hidden }

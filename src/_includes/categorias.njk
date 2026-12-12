@@ -1,0 +1,8 @@
+  <nav class="categorias" aria-label="Categorias">
+    <p class="rotulo">Categorias</p>
+    <div class="lista">
+      <a href="/"{% if not tagAtual and paginaInicial %} aria-current="page"{% endif %}>todos</a>
+      {% for t in collections.listaDeTags %}<a href="/tag/{{ t.slug }}/"{% if tagAtual == t.nome %} aria-current="page"{% endif %}>#{{ t.nome }}</a>
+      {% endfor %}
+    </div>
+  </nav>
