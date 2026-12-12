@@ -84,7 +84,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 
 /* Campo de busca no topo */
 .topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 24px; }
-.busca input { width: 180px; padding: 6px 0; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; background: transparent; font: 14px var(--interface); color: var(--tinta); outline: none; -webkit-appearance: none; appearance: none; }
+.busca input { width: 180px; height: auto; margin: 0; padding: 0 0 3px; line-height: 1.2; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; background: transparent; font: 14px var(--interface); color: var(--tinta); outline: none; -webkit-appearance: none; appearance: none; }
 .busca input::placeholder { color: var(--cinza); }
 .busca input:focus { border-bottom-color: var(--sangue); }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
