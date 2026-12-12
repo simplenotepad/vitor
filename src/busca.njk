@@ -5,7 +5,7 @@ eleventyExcludeFromCollections: true
 semIndice: true
 tituloDaPagina: Busca
 ---
-    <p class="filtro" id="resumo-busca" aria-live="polite"><span>Digite uma palavra no campo de busca.</span></p>
+    <p class="filtro" id="resumo-busca" aria-live="polite"><span>Digite uma palavra no campo de busca, no fim da página.</span></p>
     <div id="resultados"></div>
     <noscript><p class="vazio">A busca precisa de JavaScript ativado no navegador.</p></noscript>
 
@@ -16,7 +16,6 @@ tituloDaPagina: Busca
   const lista = document.getElementById("resultados");
   const escapar = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   campo.value = termo;
-  if (!termo) campo.focus();
 
   if (termo) {
     resumo.innerHTML = "<span>Buscando…</span>";

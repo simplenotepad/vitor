@@ -82,17 +82,13 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .texto h2 a { color: inherit; }
 .texto h2 a:hover { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-/* Campo de busca no topo */
-.topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 24px; }
-.busca input { width: 180px; height: auto; margin: 0; padding: 0 0 3px; line-height: 1.2; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; background: transparent; font: 14px var(--interface); color: var(--tinta); outline: none; -webkit-appearance: none; appearance: none; }
-.busca input::placeholder { color: var(--cinza); }
+/* Campo de busca no rodapé */
+.busca { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; }
+.busca .rotulo { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cinza); }
+.busca input { width: 260px; max-width: 100%; margin: 0; padding: 0 0 4px; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; background: transparent; font: 14px var(--interface); color: var(--tinta); outline: none; -webkit-appearance: none; appearance: none; }
+.busca input::placeholder { color: #A3A5AD; }
 .busca input:focus { border-bottom-color: var(--sangue); }
-.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Resultados da busca */
 .resultado .trecho { margin: 0; font: 19px/1.4 var(--texto); color: var(--cinza); }
 .resultado mark { background: #F6ECEC; color: var(--tinta); }
-
-@media (max-width: 520px) {
-  .busca, .busca input { width: 100%; }
-}
