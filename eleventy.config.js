@@ -19,6 +19,9 @@ export default function (eleventyConfig) {
     return `${String(data.getUTCDate()).padStart(2, "0")} ${MESES[data.getUTCMonth()]} ${data.getUTCFullYear()}`;
   });
   eleventyConfig.addFilter("dataISO", (d) => new Date(d).toISOString().slice(0, 10));
+
+  // Aspas curvas (“ ”) e travessões (— a partir de ---) automáticos nos textos.
+  eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true, quotes: "“”‘’" }));
   eleventyConfig.addFilter("tagsDoTexto", normalizarTags);
 
   // Todos os textos, do mais recente para o mais antigo.

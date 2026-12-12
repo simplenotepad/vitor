@@ -35,7 +35,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .texto h2 a, .texto h1 a { color: inherit; }
 .texto h2 a:hover { color: var(--sangue); }
 
-.corpo { font-size: 21px; line-height: 1.7; color: var(--cinza); font-family: var(--texto); overflow-wrap: break-word; }
+.corpo { font-size: 21px; line-height: 1.4; color: #000000; text-align: justify; hyphens: manual; font-family: var(--texto); overflow-wrap: break-word; }
 .corpo > :first-child { margin-top: 0; }
 .corpo > :last-child { margin-bottom: 0; }
 .corpo p, .corpo ul, .corpo ol, .corpo blockquote, .corpo pre { margin: 0 0 1em; }
@@ -71,7 +71,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 @media (max-width: 520px) {
   .pagina { padding: 40px 20px 72px; }
   .texto { padding: 44px 0; }
-  .corpo { font-size: 19px; }
+  .corpo { font-size: 19px; hyphens: auto; -webkit-hyphens: auto; }
   .categorias .lista { margin-left: -8px; }
   .categorias .lista a { padding: 0 8px; }
 }
