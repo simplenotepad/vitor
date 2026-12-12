@@ -3,7 +3,7 @@ title: O trabalho liberta
 date: 2026-12-05
 tags:
   - igreja
-  - religiao
+  - religião
 rascunho: false
 ---
 
