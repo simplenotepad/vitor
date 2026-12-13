@@ -17,6 +17,12 @@ backend:
     uploadMedia: "Envia imagem: {{ '{{path}}' }}"
     deleteMedia: "Apaga imagem: {{ '{{path}}' }}"
 
+# Nomes de arquivo (e endereços) sem acentos nem caracteres especiais.
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
 site_url: https://{{ env.dominio or "localhost:8080" }}
 media_folder: src/imagens
 public_folder: /imagens

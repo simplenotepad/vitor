@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import slugify from "@sindresorhus/slugify";
 
 // Resumo do texto (para buscadores e redes sociais): primeiras ~160 letras, sem marcações.
 function resumo(caminho) {
@@ -17,7 +18,8 @@ function resumo(caminho) {
 export default {
   layout: "texto.njk",
   tipo: "texto",
-  permalink: (data) => (data.rascunho ? false : `/textos/${data.page.fileSlug}/`),
+  // O endereço sai sem acentos, espaços ou símbolos, mesmo que o nome do arquivo tenha.
+  permalink: (data) => (data.rascunho ? false : `/textos/${slugify(data.page.fileSlug, { decamelize: false })}/`),
   eleventyComputed: {
     tituloDaPagina: (data) => data.title,
     descricaoDaPagina: (data) => resumo(data.page.inputPath),

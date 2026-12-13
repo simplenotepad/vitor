@@ -4,6 +4,40 @@
   "buildCommand": "npm run build",
   "outputDirectory": "_site",
   "headers": [
-    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/textos/iza%C3%ADas-do-bandolim{/}?",
+      "destination": "/textos/izaias-do-bandolim/",
+      "permanent": true
+    },
+    {
+      "source": "/textos/izaías-do-bandolim{/}?",
+      "destination": "/textos/izaias-do-bandolim/",
+      "permanent": true
+    },
+    {
+      "source": "/textos/por-trás-do-amor{/}?",
+      "destination": "/textos/por-tras-do-amor/",
+      "permanent": true
+    },
+    {
+      "source": "/textos/por-tr%C3%A1s-do-amor{/}?",
+      "destination": "/textos/por-tras-do-amor/",
+      "permanent": true
+    }
   ]
 }
