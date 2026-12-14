@@ -91,3 +91,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 /* Resultados da busca */
 .resultado .trecho { margin: 0; font: 19px/1.4 var(--texto); color: var(--cinza); }
 .resultado mark { background: #F6ECEC; color: var(--tinta); }
+
+/* Setas da paginação (cinza quando não há para onde ir) */
+.paginacao .seta { padding: 0 6px; font-size: 15px; color: var(--sangue); }
+.paginacao span.seta { color: #A3A5AD; cursor: default; }

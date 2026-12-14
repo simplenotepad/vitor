@@ -43,6 +43,7 @@ collections:
     fields:
       - { name: title, label: Título, widget: string, hint: "O endereço do texto é criado a partir do título na primeira vez que ele é salvo e não muda depois." }
       - { name: date, label: Data, widget: datetime, time_format: false, format: "YYYY-MM-DD", default: "{{ '{{now}}' }}" }
+      - { name: description, label: "Descrição (para Google e redes sociais)", widget: text, required: false, hint: "Uma ou duas frases sobre o texto, até uns 160 caracteres. Se ficar vazio, usa o começo do texto." }
       - name: tags
         label: Tags
         widget: list

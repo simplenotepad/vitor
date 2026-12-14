@@ -8,7 +8,7 @@ permalink: "{{ pg.base }}{% if pg.numero > 1 %}{{ pg.numero }}/{% endif %}"
 eleventyComputed:
   tagAtual: "{{ pg.nome }}"
   tituloDaPagina: "#{{ pg.nome }}{% if pg.numero > 1 %} — página {{ pg.numero }}{% endif %}"
-  descricaoDaPagina: "Textos com a tag #{{ pg.nome }}."
+  descricaoDaPagina: "Textos de {{ site.autor or site.nome }} com a tag #{{ pg.nome }}."
 ---
 {% from "artigo.njk" import artigo %}
     <p class="filtro">

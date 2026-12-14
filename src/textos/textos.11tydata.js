@@ -22,6 +22,6 @@ export default {
   permalink: (data) => (data.rascunho ? false : `/textos/${slugify(data.page.fileSlug, { decamelize: false })}/`),
   eleventyComputed: {
     tituloDaPagina: (data) => data.title,
-    descricaoDaPagina: (data) => resumo(data.page.inputPath),
+    descricaoDaPagina: (data) => (data.description && String(data.description).trim()) || resumo(data.page.inputPath),
   },
 };

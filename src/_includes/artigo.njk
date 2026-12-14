@@ -6,7 +6,7 @@
 {{ post.content | safe }}
         </div>
         {% set tagsDoTexto = post.data.tags | tagsDoTexto %}
-        {% if tagsDoTexto.length %}
+        {% if paginaPropria and tagsDoTexto.length %}
         <div class="tags" data-pagefind-ignore>
           {% for t in tagsDoTexto %}<a href="/tag/{{ t | slugify }}/">#{{ t }}</a>{% endfor %}
         </div>
