@@ -3,3 +3,12 @@ layout: base.njk
 ---
 {% from "artigo.njk" import artigo %}
 {{ artigo({ date: page.date, url: page.url, content: content, data: { title: title, tags: tags } }, true) }}
+{# A lista de textos vai do mais recente ao mais antigo: o "seguinte" na lista é o texto anterior. #}
+{% set textoAnterior = collections.textos | getNextCollectionItem(page) %}
+{% set textoProximo = collections.textos | getPreviousCollectionItem(page) %}
+{% if textoAnterior or textoProximo %}
+    <nav class="vizinhos" aria-label="Outros textos">
+      {% if textoAnterior %}<a class="anterior" href="{{ textoAnterior.url }}" rel="prev"><span class="rotulo">← Anterior</span><span class="titulo">{{ textoAnterior.data.title }}</span></a>{% else %}<span></span>{% endif %}
+      {% if textoProximo %}<a class="proximo" href="{{ textoProximo.url }}" rel="next"><span class="rotulo">Próximo →</span><span class="titulo">{{ textoProximo.data.title }}</span></a>{% endif %}
+    </nav>
+{% endif %}
