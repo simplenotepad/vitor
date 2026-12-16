@@ -50,6 +50,16 @@ collections:
         hint: "Separe por vírgula. Ex.: contos, memória"
         required: false
         default: []
+      - name: dialogos
+        label: "Em diálogo com"
+        widget: relation
+        collection: textos
+        value_field: "{{ '{{slug}}' }}"
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+        hint: "Opcional. Escolha os textos anteriores com que este conversa. A ligação aparece nos dois textos."
       - { name: rascunho, label: "Rascunho (não aparece no site)", widget: boolean, default: false, required: false }
       - { name: body, label: Texto, widget: markdown }
 

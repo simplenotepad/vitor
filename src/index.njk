@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 {% from "artigo.njk" import artigo %}
 {% for post in textos %}
-{{ artigo(post) }}
+{{ artigo(post, false, collections.textos) }}
 {% else %}
   <p class="vazio">Nenhum texto publicado ainda.</p>
 {% endfor %}

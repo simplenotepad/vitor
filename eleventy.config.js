@@ -24,6 +24,30 @@ export default function (eleventyConfig) {
   eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true, quotes: "“”‘’" }));
   eleventyConfig.addFilter("tagsDoTexto", normalizarTags);
 
+  // Textos em diálogo. A ligação é registrada só no texto novo (campo "dialogos", com os
+  // nomes de arquivo dos textos antigos); o site mostra a linha nos dois textos.
+  const nomesDeDialogo = (post) => {
+    const v = post?.data?.dialogos;
+    const lista = Array.isArray(v) ? v : v ? [v] : [];
+    return lista.map((s) => String(s).trim()).filter(Boolean);
+  };
+  // Com quem este texto dialoga (aparece abaixo do título).
+  eleventyConfig.addFilter("dialogaCom", (post, textos = []) => {
+    const proprio = post?.page?.fileSlug;
+    return nomesDeDialogo(post)
+      .filter((nome) => nome !== proprio)
+      .map((nome) => textos.find((t) => t.page.fileSlug === nome))
+      .filter(Boolean);
+  });
+  // Quem dialoga com este texto (aparece no fim), do mais antigo ao mais recente.
+  eleventyConfig.addFilter("respondidoPor", (post, textos = []) => {
+    const proprio = post?.page?.fileSlug;
+    if (!proprio) return [];
+    return textos
+      .filter((t) => t.page.fileSlug !== proprio && nomesDeDialogo(t).includes(proprio))
+      .sort((a, b) => a.date - b.date);
+  });
+
   // Todos os textos, do mais recente para o mais antigo.
   eleventyConfig.addCollection("textos", (api) =>
     api

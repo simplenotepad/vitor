@@ -1,0 +1,4 @@
+{# Espera: lista (textos ligados) #}
+{% if lista.length %}
+        <p class="dialogo">Em diálogo com {% for d in lista %}{% if not loop.first %}{% if loop.last %} e {% else %}, {% endif %}{% endif %}<a href="{{ d.url }}">{{ d.data.title }}</a>{% endfor %}</p>
+{% endif %}

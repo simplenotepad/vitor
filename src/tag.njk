@@ -16,7 +16,7 @@ eleventyComputed:
       <a href="/">ver todos</a>
     </p>
 {% for post in pg.itens %}
-{{ artigo(post) }}
+{{ artigo(post, false, collections.textos) }}
 {% endfor %}
 {% set atual = pg.numero %}{% set total = pg.totalPaginas %}{% set base = pg.base %}{% set prefixo = "" %}
 {% include "paginacao.njk" %}

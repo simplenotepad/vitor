@@ -2,7 +2,7 @@
 layout: base.njk
 ---
 {% from "artigo.njk" import artigo %}
-{{ artigo({ date: page.date, url: page.url, content: content, data: { title: title, tags: tags } }, true) }}
+{{ artigo({ date: page.date, url: page.url, page: page, content: content, data: { title: title, tags: tags, dialogos: dialogos } }, true, collections.textos) }}
 {# A lista de textos vai do mais recente ao mais antigo: o "seguinte" na lista é o texto anterior. #}
 {% set textoAnterior = collections.textos | getNextCollectionItem(page) %}
 {% set textoProximo = collections.textos | getPreviousCollectionItem(page) %}

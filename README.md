@@ -17,6 +17,7 @@ Site estático feito com [Eleventy](https://www.11ty.dev/), com painel de ediç�
 
 - Para editar ou apagar, abra o texto no painel.
 - Marque **Rascunho** para guardar um texto sem publicar.
+- **Textos que conversam entre si:** no texto novo, use o campo **Em diálogo com** e escolha o(s) texto(s) anterior(es). O site mostra "Em diálogo com…" abaixo do título do texto novo e no fim do texto antigo, sem precisar editar o antigo.
 - O nome no topo do site muda em **Configurações → Dados do site**.
 - As tags são normalizadas: `Contos` e `contos` são a mesma tag. Os acentos saem só do endereço (`crônicas` → `/tag/cronicas/`).
 
