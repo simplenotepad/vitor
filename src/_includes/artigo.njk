@@ -1,8 +1,8 @@
 {% macro artigo(post, paginaPropria=false, textos=[]) %}
       <article class="texto">
         <p class="data"><time datetime="{{ post.date | dataISO }}"{% if paginaPropria %} data-pagefind-meta="data"{% endif %}>{{ post.date | dataCurta }}</time></p>
-        {% if paginaPropria %}<h1 data-pagefind-meta="title">{{ post.data.title }}</h1>{% else %}<h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>{% endif %}
         {% set lista = post | dialogaCom(textos) %}{% include "dialogo.njk" %}
+        {% if paginaPropria %}<h1 data-pagefind-meta="title">{{ post.data.title }}</h1>{% else %}<h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>{% endif %}
         <div class="corpo"{% if paginaPropria %} data-pagefind-body{% endif %}>
 {{ post.content | safe }}
         </div>
@@ -10,7 +10,7 @@
         {% set tagsDoTexto = post.data.tags | tagsDoTexto %}
         {% if paginaPropria and tagsDoTexto.length %}
         <div class="tags" data-pagefind-ignore>
-          {% for t in tagsDoTexto %}<a href="/tag/{{ t | slugify }}/">#{{ t }}</a>{% endfor %}
+          {% for t in tagsDoTexto %}<a href="/tag/{{ t | slugify }}/">{{ t }}</a>{% endfor %}
         </div>
         {% endif %}
       </article>

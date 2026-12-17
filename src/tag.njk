@@ -7,12 +7,12 @@ pagination:
 permalink: "{{ pg.base }}{% if pg.numero > 1 %}{{ pg.numero }}/{% endif %}"
 eleventyComputed:
   tagAtual: "{{ pg.nome }}"
-  tituloDaPagina: "#{{ pg.nome }}{% if pg.numero > 1 %} — página {{ pg.numero }}{% endif %}"
-  descricaoDaPagina: "Textos de {{ site.autor or site.nome }} com a tag #{{ pg.nome }}."
+  tituloDaPagina: "{{ pg.nome }}{% if pg.numero > 1 %} — página {{ pg.numero }}{% endif %}"
+  descricaoDaPagina: "Textos de {{ site.autor or site.nome }} com a tag “{{ pg.nome }}”."
 ---
 {% from "artigo.njk" import artigo %}
     <p class="filtro">
-      <span>{{ pg.totalTextos }} {{ "texto" if pg.totalTextos == 1 else "textos" }} com #{{ pg.nome }}</span>
+      <span>{{ pg.totalTextos }} {{ "texto" if pg.totalTextos == 1 else "textos" }} com a tag “{{ pg.nome }}”</span>
       <a href="/">ver todos</a>
     </p>
 {% for post in pg.itens %}
