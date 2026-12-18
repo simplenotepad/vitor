@@ -103,5 +103,5 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .vizinhos .proximo { margin-left: auto; }
 
 /* Linha "Em diálogo com" */
-.texto .dialogo { margin: 0; font: italic 17px/1.4 var(--texto); color: var(--cinza); }
+.texto .dialogo { margin: 0; font: 13px/1.5 var(--interface); color: var(--cinza); }
 .texto .dialogo a { color: var(--sangue); }
