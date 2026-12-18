@@ -24,7 +24,6 @@ export default function (eleventyConfig) {
   // Aspas curvas (“ ”) e travessões (— a partir de ---) automáticos nos textos.
   eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true, quotes: "“”‘’" }));
   eleventyConfig.addFilter("tagsDoTexto", normalizarTags);
-  eleventyConfig.addFilter("semPontoFinal", (t) => String(t || "").trim().replace(/\.+$/, ""));
 
   // Textos em diálogo. A ligação é registrada só no texto novo (campo "dialogos", com os
   // nomes de arquivo dos textos antigos); o site mostra a linha nos dois textos.
