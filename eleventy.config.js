@@ -12,6 +12,7 @@ function normalizarTags(tags) {
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/imagens");
   eleventyConfig.addPassthroughCopy("src/estilo.css");
+  eleventyConfig.addPassthroughCopy("src/marca");
 
   // "28 nov 2026" (a data salva pelo painel é lida em UTC)
   eleventyConfig.addFilter("dataCurta", (d) => {

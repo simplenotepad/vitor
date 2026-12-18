@@ -1,4 +1,4 @@
-# Escritos — site do Vitor
+# Fractas
 
 Site estático feito com [Eleventy](https://www.11ty.dev/), com painel de edição [Sveltia CMS](https://github.com/sveltia/sveltia-cms) e hospedagem na [Vercel](https://vercel.com).
 
