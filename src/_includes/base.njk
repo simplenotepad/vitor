@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ tituloDaPagina or site.nome }}</title>
+{# Aba do navegador: na home "Fractas. — Aforismos e crônicas"; nas outras páginas "Título — Fractas" #}
+<title>{% if tituloDaPagina %}{{ tituloDaPagina }} — {{ site.nome }}{% else %}{{ site.nome | semPontoFinal }}. — {{ site.descricao | semPontoFinal }}{% endif %}</title>
 <meta name="description" content="{{ descricaoDaPagina or site.descricao }}">
 <meta property="og:title" content="{{ tituloDaPagina or site.nome }}">
 <meta property="og:description" content="{{ descricaoDaPagina or site.descricao }}">
