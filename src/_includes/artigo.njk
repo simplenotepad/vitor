@@ -1,6 +1,6 @@
 {% macro artigo(post, paginaPropria=false, textos=[]) %}
       <article class="texto">
-        <p class="data"><time datetime="{{ post.date | dataISO }}"{% if paginaPropria %} data-pagefind-meta="data"{% endif %}>{{ post.date | dataCurta }}</time>{% set ida = post | dialogaCom(textos) %}{% if ida.length %}<span class="dialogo-data"> · em diálogo com {% for d in ida %}{% if not loop.first %}{% if loop.last %} e {% else %}, {% endif %}{% endif %}<a href="{{ d.url }}">{{ d.data.title }}</a>{% endfor %}</span>{% endif %}</p>
+        <p class="data"><time datetime="{{ post.date | dataISO }}"{% if paginaPropria %} data-pagefind-meta="data"{% endif %}>{{ post.date | dataCurta }}</time>{% set ida = post | dialogaCom(textos) %}{% if ida.length %}<span class="dialogo-data"> · Em diálogo com {% for d in ida %}{% if not loop.first %}{% if loop.last %} e {% else %}, {% endif %}{% endif %}<a href="{{ d.url }}">{{ d.data.title }}</a>{% endfor %}</span>{% endif %}</p>
         {% if paginaPropria %}<h1 data-pagefind-meta="title">{{ post.data.title }}</h1>{% else %}<h2><a href="{{ post.url }}">{{ post.data.title }}</a></h2>{% endif %}
         <div class="corpo"{% if paginaPropria %} data-pagefind-body{% endif %}>
 {{ post.content | safe }}
