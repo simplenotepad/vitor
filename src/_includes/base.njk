@@ -27,7 +27,6 @@
 <main class="pagina">
   <header class="topo">
     <p class="nome"><a href="/">{{ site.nome }}</a></p>
-    {% if site.descricao %}<p class="descricao">{{ site.descricao }}</p>{% endif %}
   </header>
 {{ content | safe }}
 {% include "categorias.njk" %}
