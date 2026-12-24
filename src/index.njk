@@ -7,7 +7,7 @@ pagination:
   alias: textos
 permalink: "{% if pagination.pageNumber == 0 %}/{% else %}/pagina/{{ pagination.pageNumber + 1 }}/{% endif %}"
 eleventyComputed:
-  tituloDaPagina: "{{ site.nome }}{% if pagination.pageNumber > 0 %} — página {{ pagination.pageNumber + 1 }}{% endif %}"
+  tituloDaPagina: "{{ site.nome }}{% if pagination.pageNumber > 0 %} — Página {{ pagination.pageNumber + 1 }}{% endif %}"
 ---
 {% from "artigo.njk" import artigo %}
 {% for post in textos %}
