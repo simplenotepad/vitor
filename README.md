@@ -21,6 +21,8 @@ Site estático feito com [Eleventy](https://www.11ty.dev/), com painel de ediç�
 - O nome no topo do site muda em **Configurações → Dados do site**.
 - As tags são normalizadas: `Contos` e `contos` são a mesma tag. Os acentos saem só do endereço (`crônicas` → `/tag/cronicas/`).
 
+**Poemas e citações recuadas:** comece cada linha com um tab (como no Google Docs) e separe o bloco com uma linha em branco. Cada linha fica numa linha própria, recuada. Se o parágrafo seguinte estiver entre parênteses, como "(Autor, Obra)", ele fica alinhado à direita, como fonte. Uma quebra de linha simples (sem linha em branco) também é respeitada.
+
 No texto, você pode usar Markdown: `*itálico*`, `**negrito**`, `> citação` e `---` para um separador (`* * *`). Para quebrar o verso sem abrir novo parágrafo, termine a linha com dois espaços. O editor do painel também tem botões para tudo isso.
 
 ## Configuração inicial (uma vez só)

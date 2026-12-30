@@ -22,7 +22,34 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dataISO", (d) => new Date(d).toISOString().slice(0, 10));
 
   // Aspas curvas (“ ”) e travessões (— a partir de ---) automáticos nos textos.
-  eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true, quotes: "“”‘’" }));
+  // Quebra de linha simples vira quebra de linha (como no Google Docs).
+  eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true, quotes: "“”‘’", breaks: true }));
+
+  // Formatação colada do Google Docs nos textos:
+  // - bloco em que todas as linhas começam com tab (ou 2+ espaços) vira poema/citação recuada;
+  // - parágrafo entre parênteses logo depois desse bloco vira a fonte, alinhada à direita.
+  eleventyConfig.addPreprocessor("versos", "md", (data, content) => {
+    if (!data.page?.inputPath?.includes("/textos/")) return;
+    let anteriorEraVerso = false;
+    return content
+      .split(/\n[ \t]*\n/)
+      .map((bloco) => {
+        const linhas = bloco.split("\n").filter((l) => l.trim());
+        if (linhas.length && linhas.every((l) => /^(\t| {2,})/.test(l))) {
+          anteriorEraVerso = true;
+          const texto = linhas.map((l) => l.replace(/^[\t ]+/, "").replace(/[ \t]+$/, "")).join("\n");
+          return `<div class="verso">\n\n${texto}\n\n</div>`;
+        }
+        const limpo = bloco.trim();
+        if (anteriorEraVerso && /^\([\s\S]*\)$/.test(limpo)) {
+          anteriorEraVerso = false;
+          return `<div class="fonte">\n\n${limpo}\n\n</div>`;
+        }
+        if (limpo) anteriorEraVerso = false;
+        return bloco;
+      })
+      .join("\n\n");
+  });
   eleventyConfig.addFilter("tagsDoTexto", normalizarTags);
 
   // Textos em diálogo. A ligação é registrada só no texto novo (campo "dialogos", com os

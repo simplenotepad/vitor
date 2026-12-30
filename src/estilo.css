@@ -107,3 +107,11 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .texto .dialogo { margin: 0; font: 13px/1.5 var(--interface); color: var(--cinza); }
 .texto .dialogo-data a { color: var(--sangue); }
 .texto .dialogo a { color: var(--sangue); }
+
+/* Poemas e citações recuadas (linhas com tab no texto) e a fonte alinhada à direita */
+.corpo .verso { margin: 0 0 1em 48px; }
+.corpo .verso p { text-align: left; }
+.corpo .fonte p { text-align: right; }
+@media (max-width: 520px) {
+  .corpo .verso { margin-left: 24px; }
+}
