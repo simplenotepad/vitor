@@ -14,11 +14,8 @@ O que é exigido de nós, artistas? Persuasão, malícia, desobediência — tod
 Veja esta introdução de Vinicius:
 
 	“Ó cidade tão lírica e tão fria!
-
 	Mercenária, que importa - basta! - importa
-
 	Que à noite, quando te repousas morta
-
 	Lenta e cruel te envolve uma agonia”
 
 (Vinicius de Moraes, Soneto sentimental à cidade de São Paulo)
