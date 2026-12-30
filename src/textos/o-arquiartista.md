@@ -29,4 +29,4 @@ Agora esta de Mário:
 
 (Mário de Andrade, Momento)
 
-A diferença está na lucidez: ali, Vinicius se enrolou com os sentimentos; Mário foi uma lâmina consciente. É assim que funciona quando o fantoche vira gente: aprende a velejar e avança usando o vento contra o vento. O horizonte agora deita nos olhos dele, que encontra o sublime como consequência. E quando todo o nosso esforço acabar num naufrágio, ou toda a nossa obra for regurgitada e descer pelo ralo, ou toda a nossa sinceridade for consumida como algodão-doce, lembremos: qual é o papel do artista, afinal? — Deus.
+A diferença está na lucidez: ali, Vinicius se enrolou com os sentimentos; Mário foi uma lâmina consciente. É assim que funciona quando o fantoche vira gente: aprende a velejar e avança usando o vento contra o vento. O horizonte agora deita nos olhos dele, que encontra o sublime como consequência. E quando todo o nosso esforço acabar num naufrágio, ou toda a nossa obra for regurgitada e descer pelo ralo, ou toda a nossa sinceridade for consumida como algodão-doce, lembremos: qual é o papel do artista, afinal? — _Deus_.
