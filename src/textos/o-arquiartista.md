@@ -24,4 +24,4 @@ O que é exigido de nós, artistas? Estar atento. O distraído vive à deriva: s
 
 (Mário de Andrade, Momento, 1937)
 
-Quando todo o esforço acaba num naufrágio, e toda a obra desce pelo ralo, e toda a sinceridade é consumida como algodão-doce, ali, sem glória, o Arquiartista segue em frente — usando o vento contra o vento.
+Quando todo o esforço acaba num naufrágio, e toda a obra desce pelo ralo, e toda a sinceridade é consumida como algodão-doce, ali, sem glória, o arquiartista segue em frente — usando o vento contra o vento.
