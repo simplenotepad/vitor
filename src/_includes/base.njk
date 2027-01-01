@@ -21,6 +21,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 {% endif %}<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="{{ site.nome }}" href="/feed.xml">
 <link rel="stylesheet" href="/estilo.css">
 </head>
 <body>
@@ -30,6 +31,33 @@
   </header>
 {{ content | safe }}
 {% include "categorias.njk" %}
+{% if site.newsletterConta and site.newsletterFormulario %}
+  <form class="newsletter" id="newsletter" action="https://assets.mailerlite.com/jsonp/{{ site.newsletterConta }}/forms/{{ site.newsletterFormulario }}/subscribe" method="post" target="_blank">
+    <p class="chamada">Receba os textos novos por e-mail.</p>
+    <div class="campo">
+      <label for="campo-email" class="so-leitor">Seu e-mail</label>
+      <input id="campo-email" type="email" name="fields[email]" placeholder="Seu e-mail" autocomplete="email" required>
+      <input type="hidden" name="ml-submit" value="1">
+      <input type="hidden" name="anticsrf" value="true">
+      <button type="submit">Assinar</button>
+    </div>
+    <p class="aviso" aria-live="polite"></p>
+  </form>
+  <script>
+    (function () {
+      var f = document.getElementById("newsletter");
+      if (!f || !window.fetch) return;
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var aviso = f.querySelector(".aviso"), botao = f.querySelector("button");
+        botao.disabled = true; aviso.textContent = "Enviando…";
+        fetch(f.action, { method: "POST", body: new FormData(f), mode: "no-cors" })
+          .then(function () { f.querySelector(".campo").hidden = true; aviso.textContent = "Quase lá: confirme a inscrição no e-mail que acabamos de enviar."; })
+          .catch(function () { botao.disabled = false; aviso.textContent = "Não foi possível assinar agora. Tente de novo."; });
+      });
+    })();
+  </script>
+{% endif %}
   <form class="busca" action="/busca/" method="get" role="search">
     <label for="campo-busca" class="so-leitor">Buscar nos textos</label>
     <input id="campo-busca" type="search" name="q" placeholder="Buscar" autocomplete="off" value="">

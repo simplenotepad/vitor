@@ -115,3 +115,15 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 @media (max-width: 520px) {
   .corpo .verso { margin-left: 24px; }
 }
+
+/* Newsletter no rodapé */
+.newsletter { margin-top: 40px; }
+.newsletter .chamada { margin: 0 0 10px; font-size: 13px; color: var(--cinza); }
+.newsletter .campo { display: flex; align-items: flex-end; gap: 16px; }
+.newsletter input[type="email"] { width: 220px; max-width: 100%; margin: 0; padding: 0 0 3px; border: 0; border-bottom: 1px solid var(--borda); border-radius: 0; background: transparent; font: 14px var(--interface); color: var(--tinta); outline: none; -webkit-appearance: none; appearance: none; }
+.newsletter input[type="email"]::placeholder { color: var(--cinza); }
+.newsletter input[type="email"]:focus { border-bottom-color: var(--sangue); }
+.newsletter button { padding: 0 0 3px; border: 0; background: none; font: 14px var(--interface); color: var(--sangue); cursor: pointer; }
+.newsletter button:hover { color: var(--sangue-escuro); text-decoration: underline; }
+.newsletter .aviso { margin: 8px 0 0; font-size: 13px; color: var(--cinza); }
+.newsletter .aviso:empty { display: none; }

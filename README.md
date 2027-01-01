@@ -63,6 +63,16 @@ Se o repositório for de outra conta ou tiver outro nome, ajuste `repositorio` e
 O Google costuma levar de alguns dias a algumas semanas para começar a mostrar o site nos resultados.
 Se trocar de domínio, crie uma nova propriedade com o novo endereço e repita esses passos.
 
+### 4. Newsletter (MailerLite)
+
+1. Crie uma conta gratuita em [mailerlite.com](https://www.mailerlite.com). O MailerLite pede um e-mail de remetente no seu próprio domínio (ex.: `contato@fractas.com.br`); faça isso depois de registrar o domínio.
+2. Em **Forms → Embedded forms**, crie um formulário só com o campo de e-mail e ative a **confirmação por e-mail (double opt-in)**.
+3. Abra o código do formulário (**HTML**) e procure um endereço como
+   `https://assets.mailerlite.com/jsonp/1234567/forms/987654321/subscribe`.
+   O primeiro número é o **ID da conta**; o segundo é o **ID do formulário**.
+4. No painel do site, vá em **Configurações → Dados do site** e preencha os dois campos de newsletter. O formulário aparece no rodapé.
+5. Para enviar cada texto novo: no plano gratuito, crie uma campanha e cole o texto (ou um trecho com o link). Nos planos pagos, dá para usar **RSS campaign** com o endereço `https://fractas.com.br/feed.xml`, que envia os textos novos sozinho.
+
 ### Domínio próprio (opcional, depois)
 
 1. Na Vercel, vá em **Settings → Domains** e adicione o domínio.

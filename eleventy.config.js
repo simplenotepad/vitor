@@ -51,6 +51,12 @@ export default function (eleventyConfig) {
       .join("\n\n");
   });
   eleventyConfig.addFilter("tagsDoTexto", normalizarTags);
+  // Para o feed RSS (usado pela newsletter)
+  eleventyConfig.addFilter("head", (lista, n) => (Array.isArray(lista) ? lista.slice(0, n) : lista));
+  eleventyConfig.addFilter("dataRss", (d) => new Date(d).toUTCString());
+  eleventyConfig.addFilter("enderecosAbsolutos", (html, base) =>
+    base ? String(html).replace(/(href|src)="\/(?!\/)/g, `$1="${base}/`) : html
+  );
 
   // Textos em diálogo. A ligação é registrada só no texto novo (campo "dialogos", com os
   // nomes de arquivo dos textos antigos); o site mostra a linha nos dois textos.
