@@ -3,7 +3,7 @@ title: O Arquiartista.
 date: 2027-01-01
 description: 'O que é exigido de nós, artistas? Estar atento. O distraído vive à deriva: se mexe e é feliz, mas a culpa é do vento. Persuasão, malícia, desobediência — todo o arsenal dos malfeitores é bem-vindo...'
 tags:
-  - '2026'
+  - '2027'
 dialogos:
   - nosso-vicio-como-artistas
 rascunho: false
