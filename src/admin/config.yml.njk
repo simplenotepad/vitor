@@ -70,6 +70,7 @@ collections:
         label: Dados do site
         file: src/_data/site.json
         fields:
+          - { name: dominio, label: "Endereço principal do site", widget: string, required: false, hint: "Ex.: www.fractas.com.br (sem https://). É o endereço usado no Google, no login do painel e no feed da newsletter. Só mude junto com a configuração da Vercel." }
           - { name: nome, label: "Nome no topo do site", widget: string }
           - { name: autor, label: "Nome do autor (aviso de direitos no rodapé)", widget: string }
           - { name: descricao, label: "Descrição (não aparece no site; só no Google e ao compartilhar links)", widget: string }
