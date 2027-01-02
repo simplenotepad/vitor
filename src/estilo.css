@@ -34,7 +34,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .texto .data { margin: 0; font-size: 13px; color: var(--cinza); }
 .texto h1, .texto h2 { margin: 0; font-size: 28px; line-height: 1.15; font-weight: 400; letter-spacing: -0.01em; font-style: italic; font-family: var(--texto); }
 
-.corpo { font-size: 21px; line-height: 1.4; color: #000000; text-align: justify; hyphens: auto; -webkit-hyphens: auto; font-family: var(--texto); overflow-wrap: break-word; }
+.corpo { font-size: 21px; line-height: 1.4; color: #000000; text-align: justify; hyphens: manual; font-family: var(--texto); overflow-wrap: break-word; }
 .corpo > :first-child { margin-top: 0; }
 .corpo > :last-child { margin-bottom: 0; }
 .corpo p, .corpo ul, .corpo ol, .corpo blockquote, .corpo pre { margin: 0 0 1em; }
@@ -70,7 +70,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 @media (max-width: 520px) {
   .pagina { padding: 40px 20px 72px; }
   .texto { padding: 44px 0; }
-  .corpo { font-size: 19px; }
+  .corpo { font-size: 19px; hyphens: auto; -webkit-hyphens: auto; }
   .categorias .lista a { padding: 0 8px; }
 }
 
