@@ -40,7 +40,7 @@
   </form>
 {% if site.newsletterConta and site.newsletterFormulario %}
   <form class="newsletter" id="newsletter" action="https://assets.mailerlite.com/jsonp/{{ site.newsletterConta }}/forms/{{ site.newsletterFormulario }}/subscribe" method="post" target="_blank">
-    <p class="rotulo">{{ site.newsletterChamada or "Cartas exclusivas para quem assina" }}</p>
+    <p class="rotulo">{{ site.newsletterChamada or "Newsletter" }}</p>
     <div class="campo">
       <label for="campo-email" class="so-leitor">Seu e-mail</label>
       <input id="campo-email" type="email" name="fields[email]" placeholder="Seu e-mail" autocomplete="email" required>
