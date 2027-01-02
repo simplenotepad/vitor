@@ -58,7 +58,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .paginacao [aria-current="page"] { color: var(--sangue); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Categorias no rodapé */
-.categorias { margin-top: 64px; padding-top: 42px; background: linear-gradient(var(--sangue), var(--sangue)) no-repeat left top / 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+.categorias { margin-top: 42px; padding-top: 70px; background: linear-gradient(var(--sangue), var(--sangue)) no-repeat left top / 14px 14px; display: flex; flex-direction: column; gap: 12px; }
 .categorias .rotulo { margin: 0; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cinza); }
 .categorias .lista { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-left: 0; font-size: 14px; }
 .categorias .lista a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; background: transparent; color: var(--sangue); }
@@ -125,3 +125,7 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .newsletter .aviso { margin: 10px 0 0; font-size: 13px; color: var(--cinza); }
 .newsletter .aviso:empty { display: none; }
 .newsletter .campo[hidden] { display: none; }
+
+/* E-mail no rodapé, sem destaque */
+.direitos a { color: inherit; }
+.direitos a:hover { color: inherit; text-decoration: underline; }
