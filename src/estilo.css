@@ -124,3 +124,4 @@ a:hover { color: var(--sangue-escuro); text-decoration: underline; }
 .newsletter button:disabled { opacity: .5; cursor: default; }
 .newsletter .aviso { margin: 10px 0 0; font-size: 13px; color: var(--cinza); }
 .newsletter .aviso:empty { display: none; }
+.newsletter .campo[hidden] { display: none; }
