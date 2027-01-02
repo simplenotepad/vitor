@@ -33,7 +33,7 @@
 {% include "categorias.njk" %}
 {% if site.newsletterConta and site.newsletterFormulario %}
   <form class="newsletter" id="newsletter" action="https://assets.mailerlite.com/jsonp/{{ site.newsletterConta }}/forms/{{ site.newsletterFormulario }}/subscribe" method="post" target="_blank">
-    <p class="chamada">Receba os textos novos por e-mail.</p>
+    <p class="chamada">{{ site.newsletterChamada or "Receba cartas ocasionais por e-mail." }}</p>
     <div class="campo">
       <label for="campo-email" class="so-leitor">Seu e-mail</label>
       <input id="campo-email" type="email" name="fields[email]" placeholder="Seu e-mail" autocomplete="email" required>
