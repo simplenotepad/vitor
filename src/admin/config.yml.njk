@@ -75,6 +75,7 @@ collections:
           - { name: autor, label: "Nome do autor (aviso de direitos no rodapé)", widget: string }
           - { name: descricao, label: "Descrição (não aparece no site; só no Google e ao compartilhar links)", widget: string }
           - { name: googleVerificacao, label: "Códigos de verificação do Google Search Console (opcional, separados por vírgula)", widget: string, required: false, hint: "Cole só o código do content=\"...\" da meta tag que o Google fornecer." }
+          - { name: email, label: "E-mail de contato (aparece no rodapé)", widget: string, required: false }
           - { name: newsletterChamada, label: "Newsletter: frase acima do campo de e-mail", widget: string, required: false }
           - { name: newsletterConta, label: "Newsletter: ID da conta no MailerLite", widget: string, required: false, hint: "Número da conta (aparece no código do formulário do MailerLite). Deixe vazio para esconder a newsletter." }
           - { name: newsletterFormulario, label: "Newsletter: ID do formulário no MailerLite", widget: string, required: false, hint: "Número do formulário embutido criado no MailerLite." }

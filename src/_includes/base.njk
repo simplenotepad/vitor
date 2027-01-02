@@ -33,14 +33,13 @@
 {% include "categorias.njk" %}
 {% if site.newsletterConta and site.newsletterFormulario %}
   <form class="newsletter" id="newsletter" action="https://assets.mailerlite.com/jsonp/{{ site.newsletterConta }}/forms/{{ site.newsletterFormulario }}/subscribe" method="post" target="_blank">
-    <p class="rotulo">Newsletter</p>
-    <p class="chamada">{{ site.newsletterChamada or "Cartas exclusivas para quem assina" }}</p>
+    <p class="rotulo">{{ site.newsletterChamada or "Cartas exclusivas para quem assina" }}</p>
     <div class="campo">
       <label for="campo-email" class="so-leitor">Seu e-mail</label>
       <input id="campo-email" type="email" name="fields[email]" placeholder="Seu e-mail" autocomplete="email" required>
       <input type="hidden" name="ml-submit" value="1">
       <input type="hidden" name="anticsrf" value="true">
-      <button type="submit">Assinar</button>
+      <button type="submit" aria-label="Assinar">→</button>
     </div>
     <p class="aviso" aria-live="polite"></p>
   </form>
@@ -60,11 +59,21 @@
   </script>
 {% endif %}
   <form class="busca" action="/busca/" method="get" role="search">
-    <label for="campo-busca" class="so-leitor">Buscar nos textos</label>
-    <input id="campo-busca" type="search" name="q" placeholder="Buscar" autocomplete="off" value="">
+    <label for="campo-busca" class="rotulo">Busca</label>
+    <div class="campo">
+      <input id="campo-busca" type="search" name="q" placeholder="Buscar nos textos" autocomplete="off" value="">
+      <button type="submit" aria-label="Buscar">→</button>
+    </div>
   </form>
   <footer class="direitos">
-    <p>© {{ ano }} {{ site.autor or site.nome }}. Todos os direitos reservados.<br>Proibida a reprodução, total ou parcial, sem autorização do autor.</p>
+    <p>© {{ ano }} {{ site.autor or site.nome }}{% if site.email %}{% set partes = site.email.split("@") %} · <span class="email" data-u="{{ partes[0] }}" data-d="{{ partes[1] }}">{{ partes[0] }} (arroba) {{ partes[1] }}</span>{% endif %}<br>Todos os direitos reservados. Proibida a reprodução, total ou parcial, sem autorização do autor.</p>
+    {% if site.email %}<script>
+      // Monta o link do e-mail aqui, para robôs de spam não o lerem no código da página.
+      document.querySelectorAll(".email").forEach(function (el) {
+        var e = el.dataset.u + "@" + el.dataset.d, a = document.createElement("a");
+        a.href = "mailto:" + e; a.textContent = e; el.replaceWith(a);
+      });
+    </script>{% endif %}
   </footer>
 </main>
 </body>
