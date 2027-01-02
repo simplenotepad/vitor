@@ -51,6 +51,8 @@ export default function (eleventyConfig) {
       .join("\n\n");
   });
   eleventyConfig.addFilter("tagsDoTexto", normalizarTags);
+  // Um ou mais códigos separados por vírgula ou espaço
+  eleventyConfig.addFilter("codigos", (v) => String(v || "").split(/[\s,]+/).filter(Boolean));
   // Para o feed RSS (usado pela newsletter)
   eleventyConfig.addFilter("head", (lista, n) => (Array.isArray(lista) ? lista.slice(0, n) : lista));
   eleventyConfig.addFilter("dataRss", (d) => new Date(d).toUTCString());

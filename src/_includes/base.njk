@@ -11,8 +11,8 @@
 {% if env.url %}<link rel="canonical" href="{{ env.url }}{{ page.url }}">
 <meta property="og:url" content="{{ env.url }}{{ page.url }}">
 {% endif %}{% if semIndice %}<meta name="robots" content="noindex">
-{% endif %}{% if site.googleVerificacao %}<meta name="google-site-verification" content="{{ site.googleVerificacao }}">
-{% endif %}<meta name="author" content="{{ site.autor or site.nome }}">
+{% endif %}{% for codigo in (site.googleVerificacao or "") | codigos %}<meta name="google-site-verification" content="{{ codigo }}">
+{% endfor %}<meta name="author" content="{{ site.autor or site.nome }}">
 <meta name="theme-color" content="#8A0303">
 <link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
